@@ -1,0 +1,50 @@
+# BankAgent Engine Backend Requirements
+# Python 3.10+ required (LangGraph 1.0 requirement)
+
+# Web Framework
+fastapi>=0.110.0
+uvicorn[standard]>=0.27.0
+python-multipart>=0.0.6
+
+# Data Validation
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+
+# Database
+sqlalchemy>=2.0.0
+asyncpg>=0.29.0
+alembic>=1.13.0
+
+# Cache
+redis>=5.0.0
+
+# LangGraph & LLM (1.x versions)
+# LangGraph 1.0 ecosystem - compatible with Python 3.10+
+langgraph==1.0.4
+langgraph-checkpoint==3.0.1
+langgraph-prebuilt==1.0.5
+langchain-core==1.2.5
+langchain==1.2.0
+langchain-deepseek==1.0.1
+langchain-openai==1.1.6
+langchain-text-splitters==1.1.0
+openai>=1.40.0
+
+# Utilities
+python-dotenv>=1.0.0
+python-jose[cryptography]>=3.3.0
+passlib[bcrypt]>=1.7.4
+aiofiles>=23.2.0
+
+# OCR Providers
+paddleocr>=2.7.0
+paddlepaddle>=2.5.0  # CPU version for compatibility
+zhipuai>=1.0.0  # ZhipuAI SDK for GLM-4V
+
+# Testing
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+httpx>=0.26.0
+
+# API Documentation
+pydantic[email]

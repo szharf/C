@@ -1,0 +1,80 @@
+# C01 智能审单专家 Agent 工作流定义
+workflow_id: c01_lc_review
+name: "C01 智能审单专家Agent"
+version: "1.0"
+description: "基于12个Operator的完整审单流程（含硬/软Fallback）"
+
+steps:
+  # Agent1: 文档解析
+  - operator: MultiModalParser
+    id: parser
+    description: "文档分类、OCR、NER"
+
+  # Pre-Check: 制裁硬熔断（依赖 MultiModalParser 解析的实体）
+  - operator: SanctionGuard
+    id: pre_sanction
+    description: "制裁名单预检查 - 硬熔断"
+
+  # Agent2: 信用证规则提取
+  - operator: RuleExtractor
+    id: rule_extractor
+    description: "MT700报文解析与规则提取"
+
+  # Agent3: 并行审单推理
+  - parallel:
+      - operator: CrossValidator
+        id: cross_validator
+        description: "单证/单单一致性校验"
+      - operator: LogicalReasoner
+        id: logical_reasoner
+        description: "日期/金额逻辑推理"
+      - operator: ToleranceCalculator
+        id: tolerance_calculator
+        description: "UCP600第30条宽容度计算"
+      - operator: SoftClauseDetector
+        id: soft_clause
+        description: "软条款识别"
+
+  # Agent4: 风险合规
+  - operator: RiskScanner
+    id: risk_scanner
+    description: "实体风险扫描"
+
+  # 不符点标记
+  - operator: DiscrepancyMarker
+    id: discrepancy_marker
+    description: "不符点标记与条款引用"
+
+  # 统一置信度
+  - operator: ConfidenceScorer
+    id: confidence_scorer
+    description: "统一置信度计算"
+
+  # Agent5: 报告生成
+  - operator: ReportAssembler
+    id: report_assembler
+    description: "审单报告生成"
+
+  # 闭环反馈
+  - operator: FeedbackCollector
+    id: feedback_collector
+    description: "人工反馈收集"
+
+# Fallback配置
+fallback:
+  hard:
+    - sanction_match_100
+    - ocr_below_60
+    - fatal_soft_clause
+    - amount_exceed_tolerance
+  soft:
+    - similarity_85_to_99
+    - borderline_tolerance
+    - date_warning
+    - non_critical_discrepancy
+
+# 置信度红绿灯规则
+traffic_light:
+  green: 95.0      # 自动折叠
+  yellow: 60.0     # 强制人工确认
+  red: 0.0         # 锁定任务

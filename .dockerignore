@@ -1,0 +1,70 @@
+# ===== Python 缓存与虚拟环境 =====
+__pycache__
+**/__pycache__
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+ENV/
+.eggs/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ===== IDE 与编辑器 =====
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ===== Git 相关 =====
+.git/
+.gitignore
+.gitattributes
+
+# ===== 环境变量与密钥（请通过 docker run -e 或 .env 注入）=====
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# ===== 日志与临时文件 =====
+logs/*.log
+*.log
+*.tmp
+*.bak
+*.swp
+nohup.out
+
+# ===== 报告与 OCR 结果（运行时动态生成） =====
+ocr_results/raw_ocr/
+reports/*.pdf
+reports/*.md
+uploads/
+
+# ===== 测试数据中的图片（按需保留，此处不打包） =====
+test_data/**/*.png
+test_data/**/*.jpg
+test_data/**/*.jpeg
+
+# ===== Docker 自身 =====
+Dockerfile
+.dockerignore
+docker-compose*.yml
+
+# ===== 文档（可选，体积小可保留） =====
+# README.md
+# *.md
+
+# ===== 系统文件 =====
+*.pid
+*.sock
