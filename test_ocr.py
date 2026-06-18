@@ -3,7 +3,7 @@
 """
 OCR Provider Test Script
 
-Tests PaddleOCR and ZhipuAI providers independently.
+Tests ZhipuAI provider (PaddleOCR 已废弃，v1.1.0 起不在默认镜像中)。
 """
 
 import asyncio
@@ -19,8 +19,15 @@ if sys.platform == "win32":
     sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding='utf-8')
 
 from app.utils.ocr_client import OCRClient, get_ocr_client
-from app.utils.ocr_providers.paddleocr import PaddleOCRProvider
 from app.utils.ocr_providers.zhipuai import ZhipuAIProvider
+
+# PaddleOCR 已废弃，需手动启用：见 app/utils/ocr_client.py 顶部说明
+PADDLEOCR_AVAILABLE = False
+try:
+    from app.utils.ocr_providers.paddleocr import PaddleOCRProvider  # noqa: F401
+    PADDLEOCR_AVAILABLE = True
+except ImportError:
+    PaddleOCRProvider = None  # type: ignore
 
 
 # Test file name (uses mock mode if file doesn't exist)
@@ -36,8 +43,13 @@ def print_separator(title: str = ""):
 
 
 async def test_paddleocr_direct():
-    """Test PaddleOCR provider directly"""
+    """Test PaddleOCR provider directly（v1.1.0 起已废弃，默认跳过）"""
     print_separator("Testing PaddleOCR Provider Directly")
+
+    if not PADDLEOCR_AVAILABLE or PaddleOCRProvider is None:
+        print("⏭️  PaddleOCR 未启用（默认跳过）")
+        print("   如需测试，请按 app/utils/ocr_client.py 顶部说明启用。")
+        return
 
     provider = PaddleOCRProvider()
 

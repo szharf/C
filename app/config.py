@@ -37,7 +37,7 @@ class Settings(BaseSettings):
     deepseek_model: str = "deepseek-chat"
 
     # OCR Provider
-    ocr_provider: str = "paddleocr"  # "paddleocr" or "zhipuai"
+    ocr_provider: str = "zhipuai"  # "zhipuai" (默认) or "paddleocr"（需手动启用）
     zhipu_api_key: str = ""  # ZhipuAI API Key for GLM-4.6V
     zhipu_model: str = "glm-4.6v-flash"  # ZhipuAI model: glm-4.6v-flash, glm-4v, glm-4v-plus
     zhipu_thinking_enabled: bool = False  # Enable thinking mode for better reasoning

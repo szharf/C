@@ -89,8 +89,9 @@ COPY test_c01_workflow.py test_operators.py test_ocr.py test_multimodal_ocr.py t
 COPY pyproject.toml ./
 
 # 创建运行时所需目录
+# v1.1.0：PaddleX 不再需要（移除 ~/.paddlex/temp）
 RUN mkdir -p /app/logs /app/ocr_results /app/reports /app/uploads \
-    && mkdir -p /home/appuser/.paddlex/temp /home/appuser/.cache \
+    && mkdir -p /home/appuser/.cache \
     && chown -R appuser:appuser /app /home/appuser
 
 # 复制并设置入口脚本

@@ -37,9 +37,12 @@ passlib[bcrypt]>=1.7.4
 aiofiles>=23.2.0
 
 # OCR Providers
-paddleocr>=2.7.0
-paddlepaddle>=2.5.0  # CPU version for compatibility
-zhipuai>=1.0.0  # ZhipuAI SDK for GLM-4V
+# PaddleOCR 已移除（v1.1.0 起默认使用 ZhipuAI 云端 OCR，可减小镜像 ~1.3GB）
+# 如需切换回本地 PaddleOCR：
+#   1. pip install paddleocr paddlepaddle
+#   2. 重命名 app/utils/ocr_providers/paddleocr.py.bak 为 paddleocr.py
+#   3. 设置环境变量 OCR_PROVIDER=paddleocr
+zhipuai>=1.0.0  # ZhipuAI SDK for GLM-4V (默认 OCR Provider)
 
 # Testing
 pytest>=7.4.0

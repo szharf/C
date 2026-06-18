@@ -18,7 +18,11 @@ import logging
 from typing import Optional
 
 from .ocr_providers.base import OCRProvider, OCRResult
-from .ocr_providers.paddleocr import PaddleOCRProvider
+# PaddleOCR 已不再默认打包（v1.1.0）。如需使用本地 PaddleOCR：
+#   1. pip install paddleocr paddlepaddle
+#   2. 将 app/utils/ocr_providers/paddleocr.py.bak 重命名回 paddleocr.py
+#   3. 取消下一行注释并设置 OCR_PROVIDER=paddleocr
+# from .ocr_providers.paddleocr import PaddleOCRProvider
 from .ocr_providers.zhipuai import ZhipuAIProvider
 from ..config import settings
 
@@ -39,7 +43,7 @@ class OCRClient:
     """
 
     # Supported providers
-    SUPPORTED_PROVIDERS = ["paddleocr", "zhipuai"]
+    SUPPORTED_PROVIDERS = ["zhipuai", "paddleocr"]  # paddleocr 已弃用，需手动启用
 
     def __init__(self, provider_name: Optional[str] = None):
         """
@@ -64,22 +68,37 @@ class OCRClient:
         logger.info(f"🔍 OCR Client Initialization")
         logger.info(f"   Requested provider: {self._provider_name}")
 
-        if self._provider_name == "paddleocr":
-            self._provider = PaddleOCRProvider()
-        elif self._provider_name == "zhipuai":
+        if self._provider_name == "zhipuai":
             self._provider = ZhipuAIProvider(
                 api_key=settings.zhipu_api_key,
                 model=settings.zhipu_model,
                 thinking_enabled=settings.zhipu_thinking_enabled
             )
+        elif self._provider_name == "paddleocr":
+            # PaddleOCR 已废弃，如需启用请参考模块顶部说明
+            logger.warning(
+                "PaddleOCR provider 已废弃（v1.1.0 起不再默认打包）。"
+                "如需使用请手动安装 paddleocr paddlepaddle 并启用代码。"
+                "自动回退到 ZhipuAI。"
+            )
+            self._provider = ZhipuAIProvider(
+                api_key=settings.zhipu_api_key,
+                model=settings.zhipu_model,
+                thinking_enabled=settings.zhipu_thinking_enabled
+            )
+            self._provider_name = "zhipuai"
         else:
             logger.warning(
                 f"Unknown provider '{self._provider_name}'. "
                 f"Supported: {self.SUPPORTED_PROVIDERS}. "
-                f"Falling back to paddleocr."
+                f"Falling back to zhipuai."
             )
-            self._provider = PaddleOCRProvider()
-            self._provider_name = "paddleocr"
+            self._provider = ZhipuAIProvider(
+                api_key=settings.zhipu_api_key,
+                model=settings.zhipu_model,
+                thinking_enabled=settings.zhipu_thinking_enabled
+            )
+            self._provider_name = "zhipuai"
 
         is_mock = getattr(self._provider, "is_mock_mode", False)
         mode = "Mock 模式" if is_mock else "Real 模式"
